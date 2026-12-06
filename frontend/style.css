@@ -1,0 +1,786 @@
+
+/* =====================================
+   G4GLAM - MAIN STYLESHEET
+===================================== */
+
+/* 1. Global settings */
+
+:root {
+    --black: #080808;
+    --dark: #111111;
+    --dark-card: #181818;
+    --gold: #D4AF37;
+    --light-gold: #F1D77A;
+    --white: #F8F5EF;
+    --muted: #B8B2A7;
+    --border: rgba(212, 175, 55, 0.25);
+
+    --heading-font: "Playfair Display", Georgia, serif;
+    --body-font: "DM Sans", Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--body-font);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--heading-font);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+}
+
+h2 span,
+h1 span {
+    color: var(--gold);
+}
+
+/* 2. Navigation */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8, 8, 8, 0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-links .nav-book {
+    padding: 12px 20px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.nav-links .nav-book:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--gold);
+    margin: 6px 0;
+    transition: 0.3s;
+}
+
+/* 3. Hero section */
+
+.hero {
+    min-height: 680px;
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    background:
+        radial-gradient(ellipse at 75% 35%, rgba(212, 175, 55, 0.17), transparent 35%),
+        linear-gradient(115deg, #080808 10%, #17130B 65%, #080808 100%);
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "G4";
+    position: absolute;
+    right: 5%;
+    bottom: -150px;
+    font-family: var(--heading-font);
+    font-size: clamp(18rem, 35vw, 35rem);
+    line-height: 1;
+    color: rgba(212, 175, 55, 0.045);
+    pointer-events: none;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 8, 8, 0.3),
+        transparent
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 110px 0;
+}
+
+.hero h1 {
+    max-width: 750px;
+    font-size: clamp(3rem, 7vw, 5.7rem);
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 13px 25px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.button-gold {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.button-gold:hover {
+    background: var(--light-gold);
+    transform: translateY(-3px);
+}
+
+.button-outline {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: transparent;
+}
+
+.button-outline:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.hero-location {
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    margin-top: 55px;
+}
+
+/* 4. Introduction */
+
+.intro {
+    text-align: center;
+    background: var(--dark);
+}
+
+.intro-content {
+    max-width: 760px;
+}
+
+.intro h2 {
+    margin-bottom: 25px;
+}
+
+.intro-content > p:last-child {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* 5. Hairstyle gallery */
+
+.services {
+    background: var(--black);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.service-art {
+    height: 230px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.service-art::before {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 50%;
+    top: -60px;
+    right: -40px;
+}
+
+.service-art::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 50%;
+    top: 25px;
+    right: 10px;
+}
+
+.art-one {
+    background: linear-gradient(135deg, #49351E, #17110B);
+}
+
+.art-two {
+    background: linear-gradient(135deg, #262019, #5B4424);
+}
+
+.art-three {
+    background: linear-gradient(135deg, #3B2A22, #17110D);
+}
+
+.art-four {
+    background: linear-gradient(135deg, #57432C, #21170E);
+}
+
+.art-five {
+    background: linear-gradient(135deg, #33251B, #6A4D2C);
+}
+
+.art-six {
+    background: linear-gradient(135deg, #201B17, #4B371D);
+}
+
+.service-art span {
+    position: relative;
+    z-index: 1;
+    color: var(--light-gold);
+    font-family: var(--heading-font);
+    font-size: 2.5rem;
+    opacity: 0.8;
+}
+
+.service-info {
+    padding: 23px;
+}
+
+.service-info h3 {
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin-bottom: 9px;
+}
+
+.service-info p {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.more-styles {
+    text-align: center;
+    margin-top: 45px;
+}
+
+.more-styles p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.text-link:hover {
+    color: var(--light-gold);
+}
+
+/* 6. Brand statement */
+
+.brand-statement {
+    padding: 105px 0;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, rgba(212, 175, 55, 0.13), transparent 65%),
+        #14110B;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-statement h2 {
+    margin-bottom: 30px;
+}
+
+.brand-statement .button {
+    margin-top: 10px;
+}
+
+/* 7. About section */
+
+.about {
+    background: var(--dark);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.about-decoration {
+    min-height: 390px;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle, rgba(212, 175, 55, 0.16), transparent 65%),
+        #100E0B;
+    border: 1px solid var(--border);
+}
+
+.about-frame {
+    width: 220px;
+    height: 260px;
+    border: 1px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    outline: 1px solid rgba(212, 175, 55, 0.35);
+    outline-offset: 9px;
+}
+
+.about-frame span {
+    color: var(--gold);
+    font-family: var(--heading-font);
+    font-size: 6rem;
+    line-height: 1;
+}
+
+.about-frame p {
+    letter-spacing: 8px;
+    font-weight: 700;
+}
+
+.about-content h2 {
+    margin-bottom: 25px;
+}
+
+.about-content > p:not(.eyebrow) {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.about-content .text-link {
+    margin-top: 15px;
+}
+
+/* 8. Booking section */
+
+.booking {
+    background: var(--black);
+}
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 75px;
+    align-items: start;
+}
+
+.booking-text {
+    position: sticky;
+    top: 130px;
+}
+
+.booking-text h2 {
+    margin-bottom: 25px;
+}
+
+.booking-text > p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+.booking-note {
+    margin-top: 35px;
+    padding: 20px;
+    background: var(--dark);
+    border-left: 3px solid var(--gold);
+}
+
+.booking-note p {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.booking-form {
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    padding: 35px;
+}
+
+.booking-form h3 {
+    color: var(--gold);
+    font-size: 1.8rem;
+}
+
+.form-subtitle {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: 7px 0 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    color: var(--white);
+    background: #101010;
+    border: 1px solid #39342B;
+    border-radius: 0;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #827D74;
+}
+
+.form-group select option {
+    background: var(--dark);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.submit-button {
+    width: 100%;
+}
+
+.form-disclaimer {
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 15px;
+}
+
+.form-message {
+    color: var(--light-gold);
+    font-size: 0.85rem;
+    margin-top: 15px;
+}
+
+/* 9. Instagram section */
+
+.instagram-section {
+    text-align: center;
+    background: var(--dark);
+}
+
+.instagram-content {
+    max-width: 650px;
+}
+
+.instagram-content h2 {
+    margin-bottom: 18px;
+}
+
+.instagram-content > p:not(.eyebrow) {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+/* 10. Footer */
+
+.footer {
+    background: #050505;
+    border-top: 1px solid var(--border);
+    padding: 45px 0;
+    text-align: center;
+}
+
+.footer .logo {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.footer-content > p {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.copyright {
+    margin-top: 25px;
+    font-size: 0.75rem !important;
+}
+
+/* 11. Responsive design */
+
+@media (max-width: 850px) {
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid,
+    .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .booking-text {
+        position: static;
+    }
+
+    .about-decoration {
+        min-height: 330px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .section-padding {
+        padding: 75px 0;
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .logo {
+        font-size: 1.7rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 5% 25px;
+        background: #080808;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li a {
+        display: block;
+        padding: 13px 0;
+    }
+
+    .nav-links .nav-book {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 12px 15px;
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 600px;
+    }
+
+    .hero-content {
+        padding: 85px 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+    }
+
+    .hero-location {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-art {
+        height: 210px;
+    }
+
+    .booking-form {
+        padding: 24px 18px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .button {
+        width: 100%;
+    }
+
+    .brand-statement {
+        padding: 80px 0;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
