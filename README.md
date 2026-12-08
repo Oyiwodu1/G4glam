@@ -143,7 +143,7 @@ G4GLAM aims to provide a practical digital solution for salon operations, improv
 
 ## Developer
 
-**Faith Oyiwodu**
+**Owoicho Faith Oyiwodu**
 
 Computer Science | Python Developer | Aspiring AI Engineer
 
