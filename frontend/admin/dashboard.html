@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G4GLAM | Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                G4<span>GLAM</span>
+                <p>WE STYLE YOU SMILE</p>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="#overview" class="nav-link active">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="#bookings-section" class="nav-link">
+                <span>▤</span> Bookings
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="admin-profile">
+                    <div class="avatar">G</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>G4GLAM Admin</small>
+                    </div>
+                </div>
+
+                <button id="logout-button" class="logout-button">
+                    ↪ Log out
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome-label">WELCOME BACK</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="status-indicator"></span>
+                    <span>Admin Panel</span>
+                </div>
+            </header>
+
+            <section id="overview">
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Here's what's happening at G4GLAM.</p>
+                    </div>
+                    <button id="refresh-button" class="refresh-button">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <p>TOTAL BOOKINGS</p>
+                        <h3 id="total-bookings">0</h3>
+                        <span>All customer enquiries</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>PENDING</p>
+                        <h3 id="pending-bookings">0</h3>
+                        <span>Awaiting a decision</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>CONFIRMED</p>
+                        <h3 id="confirmed-bookings">0</h3>
+                        <span>Approved appointments</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>REJECTED</p>
+                        <h3 id="rejected-bookings">0</h3>
+                        <span>Declined requests</span>
+                    </article>
+                </div>
+            </section>
+
+            <section id="bookings-section" class="bookings-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Appointment Enquiries</h2>
+                        <p>View and manage customer requests.</p>
+                    </div>
+                </div>
+
+                <p id="dashboard-message" role="status"></p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CUSTOMER</th>
+                                <th>HAIRSTYLE</th>
+                                <th>APPOINTMENT</th>
+                                <th>PREFERRED DATE</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bookings-table">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    Loading bookings...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer>
+                <p>G4GLAM Administration · WE STYLE YOU SMILE</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
